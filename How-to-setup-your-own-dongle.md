@@ -1,6 +1,6 @@
 # Introduction
 
-This is an explainer on how to set up the STEP dongle for yourself. Although it was intended to be easy to follow, some programming proficiency would be recommended. It is mainly focussed on Windows users, but should be followable from other operating systems as well. For any questions, feel free to contact the STEP team or open an issue.
+This is an explainer on how to set up the STEP dongle for yourself. Although it was intended to be easy to follow, some proficiency in command line interfaces would be recommended. It is mainly focussed on Windows users, but should be followable from other operating systems as well. For any questions, feel free to contact the STEP team or open an issue.
 
 # Requirements
 To start this guide, please make sure your preparation meet these requirements:
@@ -14,9 +14,9 @@ To start this guide, please make sure your preparation meet these requirements:
 - [ ] Downloaded/cloned the [python file](https://github.com/TimoWalraven/STEP/blob/main/PI/step_pi_sender.py)
 - [ ] Download and install the [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
 ## other 🛜
-- [ ] Make sure you have access to a Wi-Fi network that both your machine and the Pi can connect to.
+- [ ] Make sure you have access to a Wi-Fi network that both your machine and the Pi can connect to and that you can access the router's admin panel.
 
-# Setting up the Pi dongle
+# Setting up the dongles operating system
 STEP uses a headless setup for the dongle. This means that there is no graphical interface. This makes the first setup a bit more tricky, but is more efficient during usage of the dongle. 
 ## 1. Flashing the image
 
@@ -54,45 +54,152 @@ modules-load=dwc2,g_serial
 ```
 - [ ] Make sure you saved and closed both files
 - [ ] Now safely remove the drive and insert it into the Pi
-- [ ]
+- [ ] Insert the micro-usb cable to the Pi in the **inner** micro-USB port on the Pi. This is important because the other one is for power only.
+- [ ] Connect the Pi to your computer. The green light on the Pi should now indicate it's alive and should be rapidly blinking, indicating drive activity. One problem we encountered during development is that the light would stay solid green and the Pi would not boot. It turned out that the PNY micro-sd card was a low quality card, this was fixed by changing it for a Sandisk one. 
 
-# SSH with Pi
+# Setting up STEP on the operating system
+We now have a basic operating system running on the Pi. In order to run the STEP script, a few programs need to be installed and the script that sends the data to your computer need to be set up to run automatically when the Pi boots. We'll do this by creating an SSH connection to the Pi, so we can execute commands on the Pi.
 
-1.  Login to your router to see the Pi's IP address
-2.  SSH into the pi: (or use putty)
-
+## 1. Finding the dongle's IP and opening an SSH connection
+In order to make the SSH connection, the dongle's assigned IP address must be found. This can be done in multiple ways. One of them is by logging in to your router/modem and check the connected devices:
+- [ ] Open CMD (`win + r` → cmd → `enter`, or search for 'command prompt' in the windows search menu)
+- [ ] Use the `ipconfig` command to search for the default gateway of your network. (e.g. `192.168.0.254`)
+- [ ] Copy the address and paste it in your browser, you should now see a login screen of your router. 
+⚠️ following steps are highly manufacturer/model specific, experience could vary ⚠️
+- [ ] login to your router, default login details are often on the back of the router or can be found online.
+- [ ] navigate to a connected devices page and look for the IP address of a device with `raspberrypi` in its name. Copy/write down the address. 
+⚠️ if you cannot find the device, it's probably not booted correctly or Wi-Fi credentials aren't correct. 
+You're now ready to connect to the Pi over SSH, please recall the username you configured earlier and the IP address.
+- [ ] re-open CMD (`win + r` → cmd → `enter`, or search for 'command prompt' in the windows search menu)
+- [ ] Execute the following command, where <USERNAME> and <IP> need to be replaced by your username and IP respectively:
 ```bash
-ssh pi@<IP>
+ssh <USERNAME>@<IP>
 ```
+- [ ] enter the password you set earlier.
+If everything was done correctly, you should now be greeted by the home screen of the raspbian operating system. We will call this the terminal from now on. 
 
-# Setting up the Pi
-
-1.  update software
-
+## 2. Updating the Pi's software
+You first need to update the Pi's default software. To do so, run the following commands sequentially. You can copy them and paste them in the terminal with a right click. 
+- [ ] Check for updates:
 ```bash
     sudo apt-get update
-    sudo apt-get upgrade -> y
 ```
+- [ ] Execute the updates: (you may be prompted if you'd wish to continue: type 'y' and press enter)
+```bash
+    sudo apt-get upgrade
+```
+⚠️ This can take a few moments
 
-1.  install python3-venv:
-
+## 3.  Installing and setting up Python
+The STEP script uses Python. To set it up, run the following commands sequentially:
+- [ ] Install python3-venv: (virtual environment)
 ```bash
 sudo apt install python3-venv
+```
+- [ ] Install python3-dev: (development)
+```bash
 sudo apt install python3-dev
 ```
-
-# Connecting and pairing a new WBB
-
+- [ ] Make sure you're in the user's home directory:
 ```bash
-# Remove paired device
+cd ~
+```
+- [ ] Create a new virtual environment:
+```bash
+python3 -m venv STEPenv
+```
+- [ ] Activate the virtual environment:
+```bash
+source STEPenv/bin/activate
+```
+- [ ] Update pip and install evdev package
+```bash
+pip install --upgrade pip
+```
+- [ ] Install evdev:
+```bash
+pip install evdev
+```
+- [ ] install pyserial:
+```bash
+pip install pyserial
+```
+- [ ] Deactivate the virtual environment:
+```bash
+deactivate
+```
+## 4. Setting up serial connection:
+To allow data being sent over serial to the computer, we need to give permissions to the port.
+- [ ] Execute this command to do so:
+```bash
+sudo chmod 666 /dev/ttyGS0
+```
+## 5. Getting the STEP files
+To download the STEP script, GIT is used. Install git and clone the STEP repository:
+- [ ] Install git:
+```bash
+sudo apt-get install git
+```
+- [ ] navigate to user's home directory:
+```bash
+cd ~
+```
+- [ ] Clone the STEP repository:
+```bash
+git clone https://github.com/TimoWalraven/STEP
+```
+## 6. Automatically running the script. 
+To make the program start automatically once the USB cable is plugged in, we have to enable it as a 'service'.
+- [ ] Create an empty file for the service:
+```bash
+sudo nano /etc/systemd/system/step.service
+```
+- [ ] copy this code into the file
+```bash
+[Unit]
+Description=step execution
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/home/pi/STEPenv/bin/python /home/pi/STEP/PI/step_pi_sender.py
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
+```
+- [ ] Save the file with `ctrl+x`
+- [ ] Reload available services:
+```bash
+sudo systemctl daemon-reload
+```
+- [ ] Enable the service:
+```bash
+sudo systemctl enable step.service
+```
+- [ ] Start the service:
+```bash
+sudo systemctl start step.service
+```
+- [ ] (optional) stop the service
+```bash
+sudo systemctl stop step.service
+```
+## 7. Connecting and pairing the WBB
+Now that you have everything set up, connecting the Wii balance board only remains. We will use the `Bluetootctl` package for this. Please note that this step is a bit tricky, and won't always succeed in the first try. This is probably because of timing, which is explained further when relevant. 
+- [ ] open `bluetoothctl` 
+```bash
 sudo bluetoothctl
-paired-devices
-remove <mac-adress>
-exit
-# pair new wbb
-sudo bluetoothctl
+````
+- [ ] Start searching for devices:
+```bash
 scan on
--- click WBB sync button, note down the mac adress of the wbb.
+```
+Now the Pi will continuously search for devices and they will be printed in the terminal.
+- [ ] Click the WBB sync button (tiny red button next to batteries)
+It will show up in the list and has a name that looks something like: Nintendo-RL-
+- [ ] Write down the MAC adress of the balance board. (e.g. `00:1F:C5:9E:F9:F5`)
 pair <mac-adress>
 trust <mac-adress>
 connect <mac-adress>
@@ -109,25 +216,6 @@ Device list:
 | WBB2         | 00:22:4C:44:9E:A7 |
 |              |                   |
 
-# Cloning the repository
-
-1.  install git
-
-```bash
-sudo apt-get install git
-```
-
-1.  navigate to users directory
-
-```bash
-cd ~
-```
-
-1.  clone repository
-
-```bash
-git clone https://github.com/TimoWalraven/STEP
-```
 
 1.  (optional) pull new changes
 
@@ -136,85 +224,7 @@ navigate to directory: cd STEP
 git pull
 ```
 
-# Setting up python
 
-1.  Make virtual environment ( make sure you are in the users home directory)
-
-```bash
-cd ~
-python3 -m venv STEPenv
-```
-
-1.  Activating venv on pi ssh:
-
-```bash
-source .virtualenvs/MNLEwii/bin/activate #Pi zero 2 W
-source STEPenv/bin/activate #Pi zero W
-```
-
-1.  Updating pip and installing evdev
-
-```bash
-pip install --upgrade pip
-pip install evdev
-pip install pyserial
-```
-
-1.  deactivate venv
-
-```bash
-deactivate
-```
-
-# Setting up serial connection:
-
-for pi zero 2 W:
-
-```bash
-sudo chmod 666 /dev/ttyGS0
-```
-
-For pi zero W: (Not working yet)
-
-```bash
-# sudo chmod 666 /dev/ttyS0
-```
-
-# Running the program from start:
-
-Run the following command and paste this line at the end
-
-\#OLD
-
-```bash
-sudo crontab -e
-@reboot /home/pi/.virtualenvs/MNLEwii/bin/python /home/pi/MNLEwii/PI/step_pi_sender.py
-```
-
-\#NEW
-
-```bash
-sudo nano /etc/systemd/system/step.service
-
-[Unit]
-Description=step execution
-After=multi-user.target
-
-[Service]
-Type=simple
-ExecStart=/home/pi/STEPenv/bin/python /home/pi/STEP/PI/step_pi_sender.py
-Restart=always
-RestartSec=1
-
-[Install]
-WantedBy=multi-user.target
-
-sudo systemctl daemon-reload
-sudo systemctl enable step.service
-sudo systemctl start step.service
-
-sudo systemctl stop step.service
-```
 
 # run script from env shortcut
 
