@@ -200,36 +200,30 @@ Now the Pi will continuously search for devices and they will be printed in the 
 - [ ] Click the WBB sync button (tiny red button next to batteries)
 It will show up in the list and has a name that looks something like: Nintendo-RL-
 - [ ] Write down the MAC adress of the balance board. (e.g. `00:1F:C5:9E:F9:F5`)
+⚠️ 
+This part will be the tricky part, sometimes the balance board asks for a pin. This is a bug which we suspect to be time dependent.
+You need to manage to execute the following three commands within one 'cycle' of syncing. To further elaborate: once you press the sync button the balance board opens itself for a few seconds to pair and connect. If you fail to connect within this cycle, it asks for a pin. If it does you need to remove the wbb with the `remove <MAC>` command. Good practice is to note the commands with MAC adresses so you can easily copy-paste them.
+⚠️
+- [ ] Click the sync button
+- [ ] pair the WBB
+```bash
 pair <mac-adress>
+```
+- [ ] trust the WBB
+```bash
 trust <mac-adress>
+```
+- connect the WBB
+```bash
 connect <mac-adress>
+```
+The front button of the WBB should be solid blue, indicated it is connected. 
+- [ ] turn off bluetooth scanning (does not turn off Bluethooth)
+```bash
 scan off
+```
+- [ ] Exit out of `bluetoothctl`
+```bash
 exit
-```
-
-Device list:
-
-| Title        | Title             |
-| ------------ | ----------------- |
-| pi zero 2w 1 |                   |
-| WBB1         | 00:1F:C5:9E:F9:F5 |
-| WBB2         | 00:22:4C:44:9E:A7 |
-|              |                   |
-
-
-1.  (optional) pull new changes
-
-```bash
-navigate to directory: cd STEP
-git pull
-```
-
-
-
-# run script from env shortcut
-
-```bash
-sudo /home/pi/.virtualenvs/MNLEwii/bin/python /home/pi/MNLEwii/PI/
-sudo
 ```
 
