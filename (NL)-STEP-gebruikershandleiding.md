@@ -29,13 +29,14 @@ Nu gaan we het programma de eerste keer starten
 
 -   [ ] Navigeer naar het mapje (of snelkoppeling) met het \_STEP.exe \_bestand en dubbelclick om te starten. De eerste keer kan iets langer duren, dat ligt ook aan de machine waar het op uitgevoerd wordt.
 
-⚠️'**Microsoft defender smart screen**' kan een waarschuwing geven: "niet gecontroleerd". Dit komt doordat wij geen 'erkende' maker van applicaties zijn en Windows ons niet herkent. Hiervoor zouden we veel geld moeten betalen, wat we nu niet hebben. lees er [hier](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) meer over.** klick op "meer info" en dan "toch uitvoeren"**.
+⚠️'**Microsoft defender smart screen**' kan een waarschuwing geven: "niet gecontroleerd". Dit komt doordat wij geen 'erkende' maker van applicaties zijn en Windows ons niet herkent. Hiervoor zouden we veel geld moeten betalen, wat we nu niet hebben. lees er [hier](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) meer over. **klick op "meer info" en dan "toch uitvoeren"**.
 
-![smartscreen.gif](media_STEP%20Beta%20test%20instructies/O7WbiLmQaJP5t5-smartscreen.gif)
+![O7WbiLmQaJP5t5-smartscreen](https://github.com/TimoWalraven/STEP/assets/61025485/3c1f12d4-8bee-4a79-b398-7cc109c0e11d)
+
 
 Als het goed is start nu het programma op en een 'terminal':
-
-![image.png](media_STEP%20Beta%20test%20instructies/UlvVjHpBT5CQMr-image.png)
+![UlvVjHpBT5CQMr-image](https://github.com/TimoWalraven/STEP/assets/61025485/4629cc8c-921e-4269-bdeb-0a2f490b874f)
+![terminal](https://github.com/TimoWalraven/STEP/assets/61025485/26d7ee79-e61f-4278-9323-3dd7fa285600)
 
 Omdat dit een beta versie is hebben we de terminal er bij gelaten. Je kan deze **minimaliseren** maar niet sluiten, dan sluit je het gehele programma af.
 
@@ -53,7 +54,7 @@ We gaan nu een test uitvoeren. Allereerst bereiden we STEP voor:
 
     Het lampje op het balance board gaat nu knipperen en is verbonden met de dongle als deze stabiel blauw is.
 
-    !! Het kan voorkomen dat de verbinding pas succesvol is na een paar keer proberen, dit is helaas een beperking van het balance board. Het helpt als de batterijen goed opgeladen zijn.
+⚠️ Het kan voorkomen dat de verbinding pas succesvol is na een paar keer proberen, dit is helaas een beperking van het balance board. Het helpt als de batterijen goed opgeladen zijn.
 
 -   [ ] Start nu het programma (STEP.exe) op.
 
@@ -82,9 +83,9 @@ Als je een eerdere opname weer wilt analyseren kan je een met het STEP programma
 -   [ ] Selecteer het gewenste bestand. Bijv. uit de map 'testrecordings'
 -   [ ] Klik op open, het gewenste bestand word nu ingeladen.
 
-!! Tip: gebruik deze functie om snel patiëntgegevens in te laden. Deze gegevens staan na het inladen namelijk ook bij het 'live' tablad, zo hoef je bijv. de identificatiestreng niet weer op te zoeken.
+⚠️ Tip: gebruik deze functie om snel patiëntgegevens in te laden. Deze gegevens staan na het inladen namelijk ook bij het 'live' tablad, zo hoef je bijv. de identificatiestreng niet weer op te zoeken.
 
-!! Mocht het inladen nou niet succesvol zijn, kijk dan in de terminal naar de reden waarom het niet gelukt is.
+⚠️ Mocht het inladen nou niet succesvol zijn, kijk dan in de terminal naar de reden waarom het niet gelukt is.
 
 ## Een opname analyseren
 
@@ -120,21 +121,8 @@ Nadat je een opname gemaakt hebt en op analyse geklikt hebt / een opname ingelad
 Met de knop 'save report' kan de (ingeladen) opname opgeslagen worden als Excel. Als u 'Contribute to research' aanvinkt, wordt de opname ook verstuurd naar de HU database. Deze data is extreem waardevol om in de toekomst analyses te doen om bijvoorbeeld het valrisico automatisch te kunnen voorspellen aan de hand van een opname. Extra belangrijk dat de ingevulde gegevens AVG-proof zijn.
 
 # Cheat sheets
+![cheat sheet 1](https://github.com/TimoWalraven/STEP/assets/61025485/b426b534-90ad-485b-bf81-ac3b569dddf0)
+![cheat sheet 2](https://github.com/TimoWalraven/STEP/assets/61025485/53d2767b-d583-464b-bb87-9d9a670e0423)
 
-# FAQ (veelgestelde vragen)
-
-### Q: Het balance board valt vaak uit.
-
-A: Dit komt waarschijnlijk doordat de batterijen (bijna) leeg zijn. Laad ze op en kijk of het probleem dan verholpen is.
-
-# Contact informatie
-
-Mocht je er middels dit document niet uitkomen, kan je altijd contact opnemen met:
-
-Timo Walraven
-
-[timo.walraven@hu.nl](mailto:timo.walraven@hu.nl)
-
-\+31 6 535 999 02
 
           
