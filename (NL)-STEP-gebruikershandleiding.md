@@ -1,17 +1,13 @@
-!! Bedankt dat je STEP met ons wilt testen. In dit document begeleiden we je in het 'installeren' en uitvoeren van STEP. Deze beta test heeft het doel de werking en het gebruiksgemak van de oplossing te valideren.
+In dit document begeleiden we je in het 'installeren' en uitvoeren van STEP. Deze beta test heeft het doel de werking en het gebruiksgemak van de oplossing te valideren. Eerst even een korte introductie, STEP is een oplossing van een groepje HU master studenten die het inmiddels 17 jaar oude Wii Balance Board gebruiken om 'center of pressure' (COP) data uit te lezen. Hiermee kunnen verschillende objectieve balansmetingen gedaan worden. Dit gaat als volgt:
 
-Eerst even een korte introductie, STEP is een oplossing van een groepje HU master studenten die het inmiddels 17 jaar oude Wii Balance Board gebruiken om 'center of pressure' (COP) data uit te lezen. Hiermee kunnen verschillende objectieve balansmetingen gedaan worden. Dit gaat als volgt:
+![step flow diagram](https://github.com/TimoWalraven/STEP/assets/61025485/2ae638a4-912c-413c-8b4d-597896b3e0bc)
 
 Onderstaand staan de instructies via een filmpje en via text. We raden aan het filmpje even te kijken en vervolgens de text versie te gebruiken bij onduidelijkheden.
 
-# Download:
-
-[\[STEP_Beta.zip (398MB)\]](media_STEP%20Beta%20test%20instructies/pT4kEflVGVs-62-step_beta.zip)
-
 # Instructie (video)
 
-[\[https://www.loom.com/share/1b16cdadc0c649e5b675ae32c36e3941?sid=84d90ca8-6644-4bca-8632-6fa7b04e5c87\]](https://www.loom.com/share/1b16cdadc0c649e5b675ae32c36e3941?sid=84d90ca8-6644-4bca-8632-6fa7b04e5c87)
-
+[📝 STEP Beta test instructies - Watch Video](https://www.loom.com/share/1b16cdadc0c649e5b675ae32c36e3941)
+![step gif](https://github.com/TimoWalraven/STEP/assets/61025485/ce75314d-54fe-47a8-8668-35bfb6d95f02)
 # Instructie (text)
 
 ## Voorbereiding
@@ -33,11 +29,11 @@ Nu gaan we het programma de eerste keer starten
 
 -   [ ] Navigeer naar het mapje (of snelkoppeling) met het \_STEP.exe \_bestand en dubbelclick om te starten. De eerste keer kan iets langer duren, dat ligt ook aan de machine waar het op uitgevoerd wordt.
 
-!! '**Microsoft defender smart screen**' kan een waarschuwing geven: "niet gecontroleerd". Dit komt doordat wij geen 'erkende' maker van applicaties zijn en Windows ons niet herkent. Hiervoor zouden we veel geld moeten betalen, wat we nu niet hebben. lees er [hier](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) meer over.** klick op "meer info" en dan "toch uitvoeren"**.
+⚠️'**Microsoft defender smart screen**' kan een waarschuwing geven: "niet gecontroleerd". Dit komt doordat wij geen 'erkende' maker van applicaties zijn en Windows ons niet herkent. Hiervoor zouden we veel geld moeten betalen, wat we nu niet hebben. lees er [hier](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) meer over.** klick op "meer info" en dan "toch uitvoeren"**.
 
 ![smartscreen.gif](media_STEP%20Beta%20test%20instructies/O7WbiLmQaJP5t5-smartscreen.gif)
 
-Asl het goed is start nu het programma op en een 'terminal':
+Als het goed is start nu het programma op en een 'terminal':
 
 ![image.png](media_STEP%20Beta%20test%20instructies/UlvVjHpBT5CQMr-image.png)
 
