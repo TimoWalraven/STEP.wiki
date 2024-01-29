@@ -4,7 +4,7 @@ In this document, we guide you through 'installing' and running STEP. This beta 
 
 Below are the instructions via a video and text. We recommend watching the video first and then using the text version for any clarifications.
 
-# Instructions (video)
+# Instructions (video)(NL)
 
 [📝 STEP Beta test instructions - Watch Video](https://www.loom.com/share/1b16cdadc0c649e5b675ae32c36e3941)
 ![step gif](https://github.com/TimoWalraven/STEP/assets/61025485/ce75314d-54fe-47a8-8668-35bfb6d95f02)
